@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import {publication, url} from '../lib/content';
+const repo = 'https://github.com/sabino/applehv';
+const source = repo + '/blob/' + publication.setupRevision + '/';
+const profiles = [
+  ['iphone-3.1.3','iPhone 3.1.3','7E18','3','E44','313-camera-stock','Stock Camera viewfinder','The owner took a photo, powered off and opened it again after a cold boot.'],
+  ['iphone-1.1.4','iPhone 1.1.4','4A102 · M68','M','E33','native-m68-lock','M68 lock screen','The original screenshot and its extracted PNG matched pixel for pixel.'],
+  ['ipod-1.1.4','iPod touch 1.1.4','4A102 · N45','N','E29','native-home','N45 home screen','The physical touchscreen supported unlock, Settings taps and two-finger zoom.'],
+];
+---
+<Base title="PinePhone setup" description="Check AppleHV inputs, select an iPhone OS profile and prepare local filesystems. A fresh eMMC installation remains unverified.">
+<section class="intro">
+  <div><span class="section-number">APPLEHV / ORIGINAL PINEPHONE</span>
+  <h1>iPhone OS on<br/>the PinePhone.</h1>
+  <p>The original A64 PinePhone ran three iPhone OS profiles. Explore the screen captures and prepare their filesystems on Linux.</p>
+  <p class="limit"><strong>Fresh installation is incomplete.</strong> A clean checkout lacks 45 boot files. Writing an image to eMMC can erase the phone’s system and data. Keep the image offline.</p>
+  <a class="button primary" href="#prepare">Prepare local files ↓</a> <a class="text-link" href={repo}>Source on GitHub ↗</a></div>
+  <figure>
+    <div class="fan">{[profiles[2],profiles[1],profiles[0]].map(([,, , ,id,file,alt])=>
+      <a href={url('evidence/'+id+'/')} aria-label={id+' · '+alt}><img width="320" height="480" alt={alt} src={url('evidence/images/'+id+'-'+file+'.png')}/><span>{id} ↗</span></a>)}</div>
+    <figcaption>Physical captures · N45 / M68 / 7E18</figcaption>
+  </figure>
+</section>
+<section class="step" id="prepare">
+  <h2><small>01 / INSPECT</small>Check your inputs.</h2>
+  <div><p>Start on Linux with Git and Python 3.11 or newer. These commands check local files without downloading firmware or accessing a device.</p>
+    <pre><code>{'git clone https://github.com/sabino/applehv.git\ncd applehv\ngit checkout --detach '+publication.setupRevision.slice(0,12)+'\npython3 scripts/prepare_public.py profiles\npython3 scripts/prepare_pinephone.py plan --boot-tree work/boot-inputs'}</code></pre>
+    <p>Expect 45 entries in <code>missing_or_changed</code> on the first run. The <a href={source+'specs/daily-boot-files.json'}>file manifest ↗</a> lists their paths, sizes and SHA-256 digests. Place locally rebuilt files under <code>work/boot-inputs/</code> using those paths. The firmware step below prepares separate files.</p>
+  </div>
+</section>
+<section class="step">
+  <h2><small>02 / PREPARE</small>Choose a profile.</h2>
+  <div><p>Install the <a href={source+'docs/PINEPHONE-SETUP.md'}>build dependencies ↗</a> first. The seed command fetches firmware and builds tools locally. To use your own IPSW, follow the <a href={source+'docs/PUBLIC-REPRODUCTION.md'}>local extraction steps ↗</a> first. Keep the resulting files private.</p>
+    <fieldset><legend class="sr-only">Select a firmware profile</legend>
+      {[...profiles,['all','All three']].map(([slug,label],i)=><label><input type="radio" value={slug} name="profile" checked={i===0}/>{label}</label>)}
+    </fieldset>
+    <div aria-live="polite">
+      {[...profiles,['all','All three','3 / M / N','','','','','The full selector needs all three guests. Choose this on a fresh checkout instead of running the individual commands.']].map(([slug,label,build,key,id,,,note])=>
+        <article data-choice={slug}>
+          <h3>{label} · {build}</h3>
+          <p>{key && <><kbd>{key}</kbd> {key==='3'?'Default after 12 seconds. ':'Select at boot. '}</>}{note} {id && <a href={url('evidence/'+(key==='3'?'E51':id)+'/')}>Physical record ↗</a>}</p>
+          <pre><code>python3 scripts/prepare_pinephone.py seed --profile {slug}</code></pre>
+        </article>)}
+    </div>
+    <p>Run one selection. The tool preserves existing seeds and stops if they already exist. A fresh data volume has no owner photos, pairing records or accepted setup state.</p>
+  </div>
+</section>
+<section class="step">
+  <h2><small>03 / OFFLINE ONLY</small>Where to stop.</h2>
+  <div><p>Repeat the plan command above. Both <code>missing_or_changed</code> and <code>assembly_tools_missing</code> must be empty before assembly. Rebuilding the three boot profiles, validating fresh data and resolving the 1.1.4 activation regression remain open.</p>
+    <p>With all inputs present, the <a href={source+'docs/PINEPHONE-SETUP.md#assemble-an-offline-candidate'}>offline assembler ↗</a> creates a five-partition image and a layout report. It excludes the bootloader. No command here writes to the phone.</p>
+    <p>The research handset was a PinePhone 1.2a with Tow-Boot in eMMC boot0 and a separate Jumpdrive recovery microSD. The PinePhone Pro has different hardware. Fresh installation still needs a recovery rehearsal, exact target identification, a verified full backup and a demonstrated restore.</p>
+    <a href={source+'specs/public-reproduction-chain.json'}>See all six open steps ↗</a> · <a href={url('status/')}>What worked on hardware →</a>
+  </div>
+</section>
+</Base>
+<style>
+.intro,.step{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:6%;padding:clamp(50px,7vw,108px) 0}
+.intro>*,.step>*{min-width:0}
+h1{font-size:clamp(48px,5.6vw,88px);line-height:1.01;margin:24px 0}
+.intro p{font-size:18px;max-width:44ch;color:var(--muted)}
+.intro .limit{font-size:15px;padding-left:18px;border-left:3px solid var(--oxide);margin:26px 0}
+strong{color:var(--ink)}
+.button{margin:0 18px 10px 0}
+figure{width:min(100%,540px);margin:auto}
+.fan{position:relative;aspect-ratio:1.23;background:radial-gradient(closest-side,var(--tint),transparent)}
+.fan a{position:absolute;left:27%;top:6%;width:46%;border:5px solid #101927;border-radius:12px;overflow:hidden;background:#101927;box-shadow:0 18px 35px #06173733;transform:translate(var(--dx),var(--dy)) rotate(var(--tilt));transition:transform .55s var(--ease),box-shadow .45s}
+.fan a:first-child{--dx:-49%;--dy:5%;--tilt:-12deg}
+.fan a:nth-child(2){--dx:49%;--dy:5%;--tilt:12deg}
+.fan a:last-child{--dx:0%;--dy:0%;--tilt:0deg}
+.fan a:is(:hover,:focus-visible){z-index:1;transform:translate(var(--dx),-5%) rotate(0) scale(1.04);box-shadow:0 25px 48px #06173750}
+.fan img{display:block;width:100%;height:auto}
+.fan span{position:absolute;inset:auto 5px 5px auto;font:11px var(--mono);background:#101927;color:white;padding:3px 7px;border-radius:3px}
+figcaption{font:12px var(--mono);color:var(--muted);text-align:center;margin-top:36px}
+.step{grid-template-columns:32% minmax(0,1fr);align-items:start;border-top:1px solid var(--rule);padding:56px 0}
+.step>div{max-width:710px}
+h2{font-size:clamp(30px,3.3vw,52px)}
+small{display:block;font:12px var(--mono);letter-spacing:.05em;color:var(--blue);margin-bottom:20px}
+.step a{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.step p{overflow-wrap:anywhere}
+code,kbd{font:14px/1.7 var(--mono)}
+pre{background:var(--plate);color:#eff5ff;padding:22px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0;user-select:all}
+fieldset{margin:25px 0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+label{border:1px solid var(--rule);display:flex;gap:7px;align-items:center;font-size:14px;border-radius:5px;padding:11px;cursor:pointer;transition:background .25s}
+input{accent-color:var(--blue);margin:0}
+label:has(:checked){background:var(--tint);color:var(--blue);border-color:currentColor}
+label:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+h3{margin:0 0 10px;font-size:22px}
+kbd{padding:1px 6px;border:1px solid var(--rule);border-radius:3px}
+fieldset:has(input:checked)~div article{display:none}
+fieldset:has(input[value="iphone-3.1.3"]:checked)~div article[data-choice="iphone-3.1.3"],
+fieldset:has(input[value="iphone-1.1.4"]:checked)~div article[data-choice="iphone-1.1.4"],
+fieldset:has(input[value="ipod-1.1.4"]:checked)~div article[data-choice="ipod-1.1.4"],
+fieldset:has(input[value="all"]:checked)~div article[data-choice="all"]{display:block}
+@media(prefers-reduced-motion:no-preference){
+.fan a{animation:spread 1s var(--ease) backwards}
+.fan a:nth-child(2){animation-delay:.09s}
+.fan a:last-child{animation-delay:.18s}
+article{animation:choose .32s var(--ease)}
+@keyframes spread{from{transform:translateY(20px) scale(.84);opacity:0}}
+@keyframes choose{from{transform:translateY(6px);opacity:1}}
+}
+@media(max-width:800px){.intro,.step{grid-template-columns:100%;gap:26px;padding:42px 0}figure{width:min(90%,420px)}.intro p{font-size:16px}label{flex:auto}pre{padding:16px}code{font-size:13px}}
+</style>

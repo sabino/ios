@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "edition": "2.0",
-  "date": "2026-10-07",
-  "sourceRevision": "15b3a954f6d81eb858d0c11f372a8ae1e29d0788",
+  "edition": "2.1",
+  "date": "2026-12-12",
+  "sourceRevision": "2beec714ac340ad39b18f49fa9f94bee3f72f773",
   "scope": "Curated claim ledger; private sources are identified, not independently reproduced.",
   "claims": [
     {
@@ -2150,6 +2150,33 @@
         }
       ],
       "sourceRevision": "15b3a954f6d81eb858d0c11f372a8ae1e29d0788"
+    },
+    {
+      "id": "C65",
+      "claim": "The first attachment failed discovery. After one phone-side reconnect, the host paired, read device information, received 20,831 bytes of syslog and retrieved a photo over AFC. A read-only ifuse mount exposed the same photo.",
+      "evidence": [
+        "E64"
+      ],
+      "evidenceClass": {
+        "substrate": "Physical PinePhone",
+        "method": "A bounded 7E18 trial waited for the stock listener, delayed attachment, then briefly disconnected USB on the phone. The Linux host kept its usbmuxd process running.",
+        "status": "Bounded physical observation"
+      },
+      "sources": [
+        {
+          "document": "pinephone-usb-phone-reconnect-2026-10-07.json",
+          "sha256": "977e678da155c48ed3f402592a2b1d8c28afe79419144454611e105f7347f627",
+          "access": "Public source release, validation directory at 2beec71. Identifiers and local paths are omitted from this excerpt."
+        }
+      ],
+      "sourceLocators": [
+        {
+          "document": "pinephone-usb-phone-reconnect-2026-10-07.json",
+          "locator": "/attach/first_delayed_attach_discovery_passed, /attach/reconnects_attempted, /attach/host_restart_attempted, /services/pairing_validated, /services/paired_ideviceinfo_passed, /services/syslog_bytes, /services/afc_read_passed, /services/ifuse/read_only, /services/ifuse/photo_read, /services/backup2/command_success, /identity/second_no_restart_boot_pending"
+        }
+      ],
+      "limits": "One physical boot with volatile storage. The second attachment does not establish a second boot. Backup failed, repeated replug remains unverified and USB has not been promoted to the daily menu.",
+      "sourceRevision": "2beec714ac340ad39b18f49fa9f94bee3f72f773"
     }
   ]
 }

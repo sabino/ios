@@ -191,5 +191,13 @@
     "chapter": "source-archaeology",
     "evidence": "E57",
     "commit": "ffe171b"
+  },
+  {
+    "date": "2026-10-07",
+    "title": "Read a photo over USB",
+    "description": "The first attachment failed discovery. After one phone-side reconnect, the host paired, read device information, received 20,831 bytes of syslog and retrieved a photo over AFC. A read-only ifuse mount exposed the same photo.",
+    "chapter": "observability",
+    "evidence": "E64",
+    "commit": "2beec71"
   }
 ]

@@ -2,16 +2,18 @@
   "schemaVersion": 2,
   "publication": {
     "title": "iPhone OS Research Atlas",
-    "edition": "2.0",
-    "date": "2026-10-07",
-    "sourceRevision": "15b3a954f6d81eb858d0c11f372a8ae1e29d0788",
+    "edition": "2.1",
+    "date": "2026-12-12",
+    "sourceRevision": "2beec714ac340ad39b18f49fa9f94bee3f72f773",
     "scope": "iPhone OS 1.1.4 / 4A102 and 3.1.3 / 7E18; native PinePhone execution, distinct QEMU gates and offline next-target study",
-    "provenance": "Original editorial synthesis of private project notebooks and experiment reports, with reviewed capture images, selected source excerpts and their provenance. Firmware, storage images, complete run artifacts and the implementation repository are not included.",
+    "provenance": "The original paper and earlier evidence retain their dated snapshots. Edition 2.1 adds a reviewed USB record and links to the separate public AppleHV source release.",
     "independentReproduction": false,
     "license": "MIT",
     "author": "Felipe Guilherme Sabino",
     "paperVersion": "2.0",
-    "paper": "/ios/paper/"
+    "paper": "/ios/paper/",
+    "setupRevision": "1b524e7f911d720c82053314bb3178df6b6f78e1",
+    "paperRevision": "15b3a954f6d81eb858d0c11f372a8ae1e29d0788"
   },
   "record": {
     "id": "E06",

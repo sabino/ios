@@ -700,3 +700,21 @@ html:not([data-enhanced]) .prose pre code{white-space:pre-wrap}
 @media(max-width:600px){.scroll-cue{display:block}.trace-toolbar{align-items:start}.graph-domains{padding:10px 15px;font-size:10px;gap:8px 12px}}
 /* Node markers answer hover, focus, selection and grabbing with a small overshoot; the reduced-motion rule removes it. */
 #force-graph a circle:not(.hit-target){transform-box:fill-box;transform-origin:center;transition:transform .34s cubic-bezier(.34,1.56,.64,1),fill .18s,stroke-width .18s}#force-graph a:hover circle:not(.hit-target),#force-graph a:focus-visible circle:not(.hit-target){transform:scale(1.28)}#force-graph a.selected circle:not(.hit-target){transform:scale(1.45)}#force-graph a.grabbed circle:not(.hit-target){transform:scale(1.6)}
+
+.field-note{margin:20px 0 32px;padding:16px 20px;background:var(--tint);border-left:3px solid var(--blue);font-size:14px}
+.field-note a{color:var(--blue);font-weight:600}
+.field-note a:hover{text-decoration:underline}
+.desktop-nav a{white-space:nowrap}
+.desktop-nav a:is(:hover,:focus-visible,[aria-current]){color:var(--blue)}
+@media(min-width:901px) and (max-width:1040px){.brand-sub,.search-trigger kbd{display:none}.desktop-nav{gap:14px}}
+@media(prefers-reduced-motion:no-preference){
+  .page-heading h1,.hero-slide.is-active .hero-copy>*{animation:atlas-arrive .65s var(--ease) backwards}
+  .hero-slide.is-active .hero-copy>:nth-child(2){animation-delay:60ms}
+  .hero-slide.is-active .hero-copy>:nth-child(3){animation-delay:120ms}
+  .hero-slide.is-active .hero-copy>:nth-child(n+4){animation-delay:180ms}
+  @keyframes atlas-arrive{from{transform:translateY(16px)}}
+  @supports (animation-timeline:view()){
+    .history li,.finding-list .finding,.domain-row{animation:atlas-rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    @keyframes atlas-rise{from{translate:0 18px}}
+  }
+}

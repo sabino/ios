@@ -20,6 +20,7 @@
     "E51",
     "E53",
     "E54",
+    "E64",
     "E56"
   ],
   "sources": [
@@ -86,3 +87,7 @@ Performance evidence also resists a single success label. An isolated queue repl
 ## Reviewed advance: 3.1.3 and the current frontier, 7 October 2026
 
 Edition 2.0 retains E01–E40 and adds separately reviewed records through the committed October 7 listener diagnosis. Frozen staging, finite diagnostic recovery, fresh immutable readback and owner acceptance remain distinct gates. A failed fixed USB delay and an earlier failed automatic return are kept beside the later scoped result. The publication’s [claims ledger](/ios/claims/) records source identities and exact locators; hashes do not establish independent reproduction of unavailable private reports. [E47](/ios/evidence/E47/) [E48](/ios/evidence/E48/) [E51](/ios/evidence/E51/) [E53](/ios/evidence/E53/) [E54](/ios/evidence/E54/) [E56](/ios/evidence/E56/)
+
+## After the paper
+
+The public source snapshot includes the builders and selected reports. The [setup guide](/ios/setup/) explains why matching a firmware digest and booting a newly prepared phone remain separate milestones. [E64](/ios/evidence/E64/)

@@ -13,7 +13,7 @@ The atlas preserves the discoveries, failed explanations and remaining questions
 - **Three guided paths** trace boot to userspace, follow a pixel, or examine how the evidence changed.
 - **The concept map** connects related questions. These are editorial relationships, not a recovered call graph.
 
-The publication includes a long-form paper, accessible summary, edition note and 64-claim ledger, 63 evidence records with 98 exhibits and 85 inspectable source excerpts, and 34 public references, a glossary, a correction ledger and a downloadable [structured edition](https://sabino.pro/ios/atlas.json). Search runs locally in the browser. Fonts are served locally; there are no analytics, cookies or AI service calls.
+The publication includes a long-form paper, accessible summary, edition note and 65-claim ledger, 64 evidence records with 99 exhibits and 86 inspectable source excerpts, and 34 public references, a glossary, a correction ledger and a downloadable [structured edition](https://sabino.pro/ios/atlas.json). Search runs locally in the browser. Fonts are served locally; there are no analytics, cookies or AI service calls.
 
 The repository includes a typeset preprint PDF and an arXiv source ZIP with
 curated ancillary data under `public/downloads/`. The HTML paper omits submission
@@ -21,6 +21,8 @@ controls. The preprint is prepared for submission; it has not been submitted or 
 [preparation and rebuilding instructions](docs/ARXIV.md).
 
 ## What the evidence establishes
+
+Edition 2.1 adds [USB file access](https://sabino.pro/ios/evidence/E64/), [setup guidance](https://sabino.pro/ios/setup/) and the [public source release](https://github.com/sabino/applehv). Fresh installation remains incomplete.
 
 Edition 2.0 reviews source revision `15b3a954f6d81eb858d0c11f372a8ae1e29d0788` (7 October 2026). The physical 7E18 daily workflow accepts touch, stock Camera/Photos, complete power-off and photo reopening after cold power-on. SD-free eMMC boot, a panel selector, real raw accelerometer samples and an idle display timing baseline have separate evidence. Native USB enumeration and stock mux advance to a sampled lockdownd listener frontier; pairing/AFC, stock rotation, repeated ordinary restart acceptance, GPU, audio, networking, telephony and full suspend remain open. The Camera output is 1600 × 1200 resampled from 640 × 480 acquisition; 7E18 preview FPS is unmeasured. E01–E40 retain their earlier payloads and snapshots; E41–E63 add reviewed reports and retained failures. See [the edition note](https://sabino.pro/ios/edition/) and [changelog](docs/CHANGELOG.md).
 
@@ -88,6 +90,6 @@ Original content, diagrams, curated data organization and site code: [MIT](LICEN
 
 The [timeline](https://sabino.pro/ios/timeline/) connects dated records to continuous reading paths and open questions. The concept map offers a draggable graph, a structured view and a list. Search includes addresses and selected logs. Appearance supports Light, Dark and System; the preference is stored locally. No preference is sent to a server.
 
-The Evidence Atlas arranges all 63 records in six colored research lanes. Its history rail retains the earlier milestones and adds dated advances through 7 October; separate review nodes identify source snapshots. A selected record shows its claim, limits and chapter citations. Dashed links identify records cited together, and one editorial category per tile supports browsing across the collection. Search, environment and review filters combine, with a full ledger view for continuous reading. These arrangements add no experimental claims or dates.
+The Evidence Atlas arranges all 64 records in six colored research lanes. Its history rail retains the earlier milestones and adds dated advances through 7 October; separate review nodes identify source snapshots. A selected record shows its claim, limits and chapter citations. Dashed links identify records cited together, and one editorial category per tile supports browsing across the collection. Search, environment and review filters combine, with a full ledger view for continuous reading. These arrangements add no experimental claims or dates.
 
 Research captures retain explicit environment labels. The physical photo is cropped to its screen without changing decoded pixel values; its crop bounds and source digest are preserved. Apple interface content retains its original rights.

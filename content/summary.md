@@ -29,11 +29,11 @@ One detail matters: the saved JPEG is 1600 × 1200, but the current sensor captu
 
 Each experiment declares what it tests. Automated captures record events and timings. Fresh storage readbacks check that protected data remain unchanged. Filesystem checks and decoded images test the permitted saved data. The owner’s hand tests establish visible behavior such as touch, preview and complete power-off. These methods answer different questions. [E47](/ios/evidence/E47/) [E48](/ios/evidence/E48/) [E51](/ios/evidence/E51/)
 
-The paper reports failures too. A proposed USB delay still failed. A restart route stalled in firmware. A later USB diagnostic found the phone’s connection service becoming ready after the computer’s first connection attempt. That is progress in diagnosis; normal pairing still needs to pass. [E46](/ios/evidence/E46/) [E53](/ios/evidence/E53/) [E54](/ios/evidence/E54/)
+The paper reports failures too. A proposed USB delay still failed. A restart route stalled in firmware. A later USB diagnostic found the phone’s connection service becoming ready after the computer’s first connection attempt. The mismatch helped explain the failed connection. [E46](/ios/evidence/E46/) [E53](/ios/evidence/E53/) [E54](/ios/evidence/E54/)
 
 ## What is still unfinished?
 
-USB enumeration and the initial stock handshake work in finite trials, but ordinary pairing and file retrieval remain pending. Raw accelerometer readings do not yet produce accepted automatic screen rotation. Ordinary restart needs further hand acceptance. GPU acceleration, networking, telephony, full suspend and broader app coverage also remain open. [E46](/ios/evidence/E46/) [E52](/ios/evidence/E52/) [E55](/ios/evidence/E55/)
+In a later trial, Linux paired and read a photo after the phone reconnected once. Backup failed, and a second boot still needs to confirm the result. [E64](/ios/evidence/E64/) Raw accelerometer readings do not yet produce accepted automatic screen rotation. Ordinary restart needs further hand acceptance. GPU acceleration, networking, telephony, full suspend and broader app coverage also remain open. [E46](/ios/evidence/E46/) [E52](/ios/evidence/E52/) [E55](/ios/evidence/E55/)
 
 The [capability explorer](/ios/status/) shows each feature’s evidence and limit. The [systems paper](/ios/paper/) explains the design and measurements. The [edition note](/ios/edition/) fixes this account to the reviewed October 7 snapshot.
 

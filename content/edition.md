@@ -1,11 +1,15 @@
 ---
 {
-  "title": "Edition 2.0 — a physical 3.1.3 workflow",
-  "description": "The 7 October 2026 publication snapshot, its new evidence, retained history and remaining acceptance boundaries."
+  "title": "Edition 2.1 — source release and USB file access",
+  "description": "A new USB record, public build sources and the installation steps that remain open."
 }
 ---
 
-## The publication boundary
+## December 2026 update
+
+The [AppleHV source release](https://github.com/sabino/applehv) includes the original adapters, patches, preparation tools and historical build recipes. The [setup guide](/ios/setup/) explains which inputs still require local builds. One physical trial reached pairing, device information, syslog and file access after a single phone-side reconnect. [E64](/ios/evidence/E64/) and [C65](/ios/claims/#C65) cover that result. The October paper, preprint and its original 64 claims retain their dated scope.
+
+## October 2026 edition
 
 Edition 2.0 is reviewed on **7 October 2026** at source revision `15b3a954f6d81eb858d0c11f372a8ae1e29d0788`. It covers the shared 4A102/7E18 adaptation, physical 3.1.3 acceptance, recovery and USB work through the committed listener diagnostic. Later live-session candidates are outside this snapshot.
 

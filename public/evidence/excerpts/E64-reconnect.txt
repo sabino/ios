@@ -1,0 +1,18 @@
+E64 / pinephone-usb-phone-reconnect-2026-10-07.json
+Source SHA-256: 977e678da155c48ed3f402592a2b1d8c28afe79419144454611e105f7347f627
+Locator: JSON pointers listed in the excerpt
+Selected fields from the physical run on 7 October 2026. The second attachment happened during the same boot.
+
+{
+  "/attach/first_delayed_attach_discovery_passed": false,
+  "/attach/reconnects_attempted": 1,
+  "/attach/host_restart_attempted": false,
+  "/services/pairing_validated": true,
+  "/services/paired_ideviceinfo_passed": true,
+  "/services/syslog_bytes": 20831,
+  "/services/afc_read_passed": true,
+  "/services/ifuse/read_only": true,
+  "/services/ifuse/photo_read": true,
+  "/services/backup2/command_success": false,
+  "/identity/second_no_restart_boot_pending": true
+}

@@ -13,6 +13,7 @@ for(const c of data('corrections'))for(const id of c.evidence)if(!evidence.some(
 mkdirSync('public',{recursive:true});
 const search=[...articles.map(({slug,title,description,section,order,body})=>({slug,title,description,section,order,body,href:`/ios/articles/${slug}/`})),...evidence.map((e,i)=>({slug:e.id,title:`${e.id}: ${e.title}`,description:e.observation,section:e.environment+' · Evidence',order:100+i,body:JSON.stringify([e.exhibits,e.excerpts]),href:`/ios/evidence/${e.id}/`}))];
 search.push(...publications.map((p,i)=>({...p,section:'Research publication',order:i-10,href:`/ios/${p.slug}/`})),...claims.claims.map((c,i)=>({slug:c.id,title:`${c.id}: ${c.claim}`,description:c.limits,section:c.evidenceClass.substrate+' · Claim',order:200+i,body:JSON.stringify(c),href:`/ios/claims/#${c.id}`})));
+search.push({slug:'setup',title:'PinePhone setup',description:'Prepare private filesystems for the original PinePhone. Fresh installation is incomplete.',section:'AppleHV',order:-11,body:'AppleHV setup install installation source firmware IPSW seed offline eMMC boot recovery 7E18 4A102 iPhone 3.1.3 iPod touch 1.1.4',href:'/ios/setup/'});
 writeFileSync('public/search.json',JSON.stringify(search));
 mkdirSync('public/evidence/data',{recursive:true});mkdirSync('public/evidence/excerpts',{recursive:true});
 for(const e of evidence){
@@ -24,6 +25,6 @@ writeFileSync('public/atlas.json',JSON.stringify({schemaVersion:3,publication,pu
 writeFileSync('public/claims.json',JSON.stringify(claims,null,2)+'\n');
 writeClaimDocument(claims);
 await import('./generate-paper-figures.mjs');
-const routes=['','paper/','summary/','edition/','claims/','status/','library/','map/','timeline/','evidence/','method/','sources/','glossary/',...['boot','pixels','method'].map(s=>`tours/${s}/`),...articles.map(a=>`articles/${a.slug}/`),...evidence.map(e=>`evidence/${e.id}/`)];
+const routes=['','setup/','paper/','summary/','edition/','claims/','status/','library/','map/','timeline/','evidence/','method/','sources/','glossary/',...['boot','pixels','method'].map(s=>`tours/${s}/`),...articles.map(a=>`articles/${a.slug}/`),...evidence.map(e=>`evidence/${e.id}/`)];
 writeFileSync('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>https://sabino.pro/ios/${r}</loc><lastmod>${publication.date}</lastmod></url>`).join('')}</urlset>\n`);
 console.log(`Validated ${articles.length} chapters, ${evidence.length} evidence records, ${sources.length} sources; generated public indexes.`);

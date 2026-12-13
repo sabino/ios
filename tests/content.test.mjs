@@ -34,7 +34,7 @@ test('evidence arrangement covers every stable record once and uses the establis
 test('paper citations, claims and acceptance boundaries resolve',()=>{
  const publications=readPublications(),ledger=data('claims');
  assert.deepEqual(validatePublications(publications,ledger,evidence),[]);
- assert.equal(ledger.claims.length,64);
+ assert.equal(ledger.claims.length,65);
  assert.equal(ledger.claims.find(c=>c.id==='C62').evidenceClass.substrate,'Static inspection');
  const c=structuredClone(ledger);c.claims[0].evidence=['E999'];c.claims[1].sourceLocators[0].document='untracked.json';
  const errors=validatePublications(publications,c,evidence);

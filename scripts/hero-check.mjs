@@ -172,7 +172,7 @@ try {
   const staticContext = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 844}});
   const staticPage = await staticContext.newPage();
   await staticPage.goto(base);
-  await expect(staticPage.getByRole('heading', {name: 'iPhone OS, under the surface.'})).toBeVisible();
+  await expect(staticPage.getByRole('heading', {name: 'iPhone OS on PinePhone.'})).toBeVisible();
   await expect(staticPage.getByRole('link', {name: 'See what runs'})).toBeVisible();
   await expect(staticPage.locator('[data-hero-slide]:visible')).toHaveCount(4);
   expect(await staticPage.locator('[data-layerplate]').evaluate(el => getComputedStyle(el.querySelector('.layer')).opacity)).toBe('1');

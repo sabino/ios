@@ -13,6 +13,7 @@
     "E50",
     "E53",
     "E54",
+    "E64",
     "E56",
     "E60"
   ],
@@ -68,3 +69,7 @@ This atlas therefore treats environment, method, date, document digest and limit
 ## Reviewed advance: 3.1.3 and the current frontier, 7 October 2026
 
 Quiet hot-path USB logging advances address application, then a separate stale-DATAEND configuration fault appears. Host URBs do not expose every wire ACK, and complete selected mux frames do not establish whole-capture completeness. The later listener is first sampled 41.237 s after startup; this is not exact bind time or isolated RSA cost. Sensor cleanup inference has no direct success marker and no join/unload proof. [E50](/ios/evidence/E50/) [E53](/ios/evidence/E53/) [E54](/ios/evidence/E54/) [E56](/ios/evidence/E56/) [E60](/ios/evidence/E60/)
+
+## After the paper
+
+The first delayed attachment still failed. One brief disconnect on the phone let the host retry discovery and pair without restarting usbmuxd. The host received 20,831 bytes of syslog. A second attachment within one boot cannot answer whether a second boot would succeed. [E64](/ios/evidence/E64/)

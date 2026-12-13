@@ -250,5 +250,9 @@
   "E63": {
     "domain": "Storage",
     "label": "Physical MMC mapping"
+  },
+  "E64": {
+    "domain": "Interaction",
+    "label": "USB photo retrieval"
   }
 }

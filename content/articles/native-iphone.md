@@ -20,6 +20,7 @@
     "E51",
     "E52",
     "E54",
+    "E64",
     "E57",
     "E62"
   ],
@@ -62,4 +63,8 @@ Audio playback, Wi-Fi, full suspend, broad app coverage and power-loss durabilit
 
 ## Reviewed advance: 3.1.3 and the current frontier, 7 October 2026
 
-A separate 3.1.3 / 7E18 M68AP profile now runs natively on the same A64 through shared exact-build adapters. Owner acceptance covers touch, battery indication, stock Camera/Photos, complete Power-slider halt and a new photograph after cold power-on. The clean Camera route changes zero Apple userland instructions; its 1600 × 1200 output is resampled from VGA capture. SD-free boot and finite USB enumeration/mux are distinct results. Ordinary restart, pairing/AFC, networking, telephony, GPU acceleration, audio, suspend and stock rotation remain pending. The newer-target ranking is a static study, not another accepted port. Read the [full paper](/ios/paper/) for the design, cases and evaluation. [E41](/ios/evidence/E41/) [E43](/ios/evidence/E43/) [E44](/ios/evidence/E44/) [E45](/ios/evidence/E45/) [E46](/ios/evidence/E46/) [E48](/ios/evidence/E48/) [E51](/ios/evidence/E51/) [E52](/ios/evidence/E52/) [E54](/ios/evidence/E54/) [E57](/ios/evidence/E57/) [E62](/ios/evidence/E62/)
+A separate 3.1.3 / 7E18 M68AP profile now runs natively on the same A64 through shared exact-build adapters. Owner acceptance covers touch, battery indication, stock Camera/Photos, complete Power-slider halt and a new photograph after cold power-on. The clean Camera route changes zero Apple userland instructions; its 1600 × 1200 output is resampled from VGA capture. SD-free boot and finite USB enumeration/mux are distinct results. Ordinary restart, routine USB access, networking, telephony, GPU acceleration, audio, suspend and stock rotation remain pending. The newer-target ranking is a static study, not another accepted port. Read the [full paper](/ios/paper/) for the design, cases and evaluation. [E41](/ios/evidence/E41/) [E43](/ios/evidence/E43/) [E44](/ios/evidence/E44/) [E45](/ios/evidence/E45/) [E46](/ios/evidence/E46/) [E48](/ios/evidence/E48/) [E51](/ios/evidence/E51/) [E52](/ios/evidence/E52/) [E54](/ios/evidence/E54/) [E57](/ios/evidence/E57/) [E62](/ios/evidence/E62/)
+
+## After the paper
+
+The daily profile stores photographs across cold boots. A separate trial could also read one from Linux over USB. The two results came from different profiles. [E64](/ios/evidence/E64/)

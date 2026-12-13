@@ -1,5 +1,11 @@
 # Editions
 
+## 2.1 — December 2026
+
+- Add E64 and C65 for the single-boot USB reconnect trial. The October paper retains its original evidence.
+- Link the AppleHV source snapshot and document offline preparation for all three profiles. Fresh installation remains incomplete.
+- Add a sourced publication timeline, selectable setup commands and links to the original physical captures.
+
 ## 2026-09-29 — Connected reading (presentation only)
 
 - Each evidence reference in a chapter now has an inline card after its paragraph. A card expands in place to show captured exhibits and the stated limit, and it zooms into the full record, which offers a way back to the chapter.

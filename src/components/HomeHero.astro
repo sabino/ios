@@ -9,10 +9,10 @@ import capabilities from '../data/capabilities.json';
   <div class="hero-slides" id="home-hero-slides">
     <div class="hero-slide is-active" data-hero-slide data-slide-title="Read the system" role="group" aria-roledescription="slide" aria-label="1 of 4: Read the system">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="small-cross" aria-hidden="true">+</span> Independent systems research</div>
-        <h1>iPhone OS,<br/><span>under the surface.</span></h1>
-        <p class="hero-dek">A systems study of early iPhone OS on open mobile hardware. Native execution, stock applications and physical acceptance—traced to a fixed research record.</p>
-        <div class="hero-actions"><a class="button primary" href={url('paper/')}>Read the paper <span aria-hidden="true">↗</span></a><a class="text-link" href={url('summary/')}>The study in plain language <span aria-hidden="true">→</span></a></div>
+        <div class="eyebrow"><span class="small-cross" aria-hidden="true">+</span> Native execution / PinePhone A64</div>
+        <h1>iPhone OS<br/><span>on PinePhone.</span></h1>
+        <p class="hero-dek">A PinePhone running iPhone OS 3.1.3 took a photo, powered off and opened it again on a cold boot. Explore the port, the original captures and the source code.</p>
+        <div class="hero-actions"><a class="button primary" href={url('paper/')}>Read the paper <span aria-hidden="true">↗</span></a><a class="text-link" href={url('setup/')}>Explore setup <span aria-hidden="true">→</span></a></div>
         <div class="hero-meta"><span><strong>{articles.length}</strong> chapters</span><span><strong>{evidence.length}</strong> evidence records</span><span>1.1.4 + 3.1.3</span></div>
       </div>
       <LayerStack/>
@@ -23,7 +23,7 @@ import capabilities from '../data/capabilities.json';
         <h2>Old software.<br/><span>New ground.</span></h2>
         <p class="hero-dek">iPhone OS 3.1.3 now runs natively on the PinePhone. Explore the accepted touch, Camera, Photos and power-off workflow, alongside the separate 1.1.4 profiles.</p>
         <div class="hero-actions"><a class="button primary" href={url('status/')}>See what runs <span aria-hidden="true">↗</span></a><a class="text-link" href={url('articles/three-machines/')}>Meet the three environments <span aria-hidden="true">→</span></a></div>
-        <p class="hero-snapshot"><span class="mono">REVIEWED SNAPSHOT / {capabilities.updated}</span>The October 7 owner test accepts Camera/Photos and reopening a photo after cold power-on. Ordinary restart and USB pairing retain separate gates.</p>
+        <p class="hero-snapshot"><span class="mono">REVIEWED SNAPSHOT / {capabilities.updated}</span>One separate USB trial reached pairing after a reconnect. Repeating that result on a second boot is still open.</p>
       </div>
       <DeviceShowcase variant="hero"/>
     </div>

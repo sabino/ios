@@ -1,5 +1,11 @@
 # Edition changelog
 
+## 2.1 — December 2026
+
+- Add E64 and C65 for the single-boot USB reconnect trial. The October paper retains its original evidence.
+- Link the AppleHV source snapshot and document offline preparation for all three profiles. Fresh installation remains incomplete.
+- Add a sourced publication timeline, selectable setup commands and links to the original physical captures.
+
 ## 2.0 — 7 October 2026
 
 Source revision: `15b3a954f6d81eb858d0c11f372a8ae1e29d0788`. Owner-reviewed publication edition.

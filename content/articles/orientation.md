@@ -19,6 +19,7 @@
     "E51",
     "E52",
     "E54",
+    "E64",
     "E62"
   ],
   "sources": [
@@ -82,4 +83,8 @@ New evidence records E29–E40 belong to the explicitly pinned October source re
 
 ## Reviewed advance: 3.1.3 and the current frontier, 7 October 2026
 
-This edition covers both 1.1.4 / 4A102 and 3.1.3 / 7E18. The current primary profile is 7E18 on the physical PinePhone, with owner-accepted touch, battery indication, stock Camera/Photos, complete Power-slider halt and reopening a new photo after cold power-on. The first successful 3.1.3 Camera hand test lacks concurrent UART and no pre-reboot JPEG hash supports byte identity; the later daily trial supplies separate continuous-capture acceptance. USB enumeration and mux handshake pass finite trials, while ordinary pairing, rotation and repeated ordinary restart remain pending. Time-zone configuration passes, but its owner-visible clock check remains separate. Read the [systems paper](/ios/paper/) for the current argument and the [edition note](/ios/edition/) for the fixed snapshot. [E41](/ios/evidence/E41/) [E43](/ios/evidence/E43/) [E44](/ios/evidence/E44/) [E51](/ios/evidence/E51/) [E52](/ios/evidence/E52/) [E54](/ios/evidence/E54/) [E62](/ios/evidence/E62/)
+This edition covers both 1.1.4 / 4A102 and 3.1.3 / 7E18. The current primary profile is 7E18 on the physical PinePhone, with owner-accepted touch, battery indication, stock Camera/Photos, complete Power-slider halt and reopening a new photo after cold power-on. The first successful 3.1.3 Camera hand test lacks concurrent UART and no pre-reboot JPEG hash supports byte identity; the later daily trial supplies separate continuous-capture acceptance. USB enumeration and mux handshake pass finite trials, while repeatable USB attachment, rotation and repeated ordinary restart remain pending. Time-zone configuration passes, but its owner-visible clock check remains separate. Read the [systems paper](/ios/paper/) for the current argument and the [edition note](/ios/edition/) for the fixed snapshot. [E41](/ios/evidence/E41/) [E43](/ios/evidence/E43/) [E44](/ios/evidence/E44/) [E51](/ios/evidence/E51/) [E52](/ios/evidence/E52/) [E54](/ios/evidence/E54/) [E62](/ios/evidence/E62/)
+
+## After the paper
+
+The [preparation guide](/ios/setup/) separates the public source release from the installed research handset. One later USB trial reached pairing and file access. A fresh installation still requires locally generated boot files. [E64](/ios/evidence/E64/)
